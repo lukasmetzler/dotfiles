@@ -1,0 +1,13 @@
+/**
+ * One Dark Color Scheme for Rofi
+ * Matching Hyprland theme
+ **/
+
+* {
+    background:     #282c34;
+    background-alt: #3e4451;
+    foreground:     #abb2bf;
+    selected:       #61afef;
+    active:         #98c379;
+    urgent:         #e06c75;
+}

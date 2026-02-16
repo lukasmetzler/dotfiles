@@ -1,0 +1,5 @@
+/**
+ * Colors - One Dark
+ **/
+
+@import "~/.config/rofi/colors/onedark.rasi"

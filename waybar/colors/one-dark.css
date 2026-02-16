@@ -1,0 +1,35 @@
+/*
+ * One Dark Theme
+ * A clean, professional color palette inspired by Atom's One Dark
+ */
+
+/* Base Colors */
+@define-color base00 #282c34;  /* Background */
+@define-color base01 #353b45;  /* Lighter Background */
+@define-color base02 #3e4451;  /* Selection Background */
+@define-color base03 #545862;  /* Comments, Muted */
+@define-color base04 #565c64;  /* Dark Foreground */
+@define-color base05 #abb2bf;  /* Default Foreground */
+@define-color base06 #b6bdca;  /* Light Foreground */
+@define-color base07 #c8ccd4;  /* Lightest Foreground */
+
+/* Accent Colors */
+@define-color red    #e06c75;  /* Errors, Critical */
+@define-color orange #d19a66;  /* Warnings, Constants */
+@define-color yellow #e5c07b;  /* Caution, Strings */
+@define-color green  #98c379;  /* Success, Additions */
+@define-color cyan   #56b6c2;  /* Info, Links */
+@define-color blue   #61afef;  /* Primary Accent */
+@define-color purple #c678dd;  /* Keywords, Special */
+
+/* Semantic Aliases */
+@define-color background     @base00;
+@define-color background-alt @base01;
+@define-color foreground     @base05;
+@define-color comment        @base03;
+@define-color selection      @base02;
+@define-color accent         @blue;
+@define-color success        @green;
+@define-color warning        @yellow;
+@define-color error          @red;
+@define-color info           @cyan;

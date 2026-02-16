@@ -1,0 +1,242 @@
+@import "./colors/one-dark.css";
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+/* ===== MAIN BAR ===== */
+window#waybar {
+    background: rgba(40, 44, 52, 0.85);
+    color: @base05;
+    border-radius: 14px;
+    border: 1px solid rgba(97, 175, 239, 0.25);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* ===== TOOLTIP ===== */
+tooltip {
+    background: rgba(40, 44, 52, 0.95);
+    border: 1px solid @blue;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+tooltip label {
+    color: @base05;
+    padding: 8px 12px;
+}
+
+/* ===== WORKSPACES ===== */
+#workspaces {
+    background: transparent;
+    margin: 4px 8px;
+    padding: 0;
+}
+
+#workspaces button {
+    padding: 0 14px;
+    margin: 4px 2px;
+    color: @base04;
+    background: rgba(53, 59, 69, 0.8);
+    border-radius: 10px;
+    border: 1px solid transparent;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 600;
+}
+
+#workspaces button.active {
+    color: @base00;
+    background: linear-gradient(135deg, @blue 0%, @cyan 100%);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(97, 175, 239, 0.4);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+#workspaces button:hover {
+    color: @blue;
+    background: rgba(62, 68, 81, 0.9);
+    border: 1px solid @blue;
+}
+
+#workspaces button.urgent {
+    color: @base00;
+    background: linear-gradient(135deg, @red 0%, @orange 100%);
+}
+
+/* ===== CLOCK ===== */
+#clock {
+    color: @base05;
+    background: linear-gradient(135deg, rgba(53, 59, 69, 0.9) 0%, rgba(62, 68, 81, 0.9) 100%);
+    padding: 4px 20px;
+    margin: 4px 0;
+    border-radius: 12px;
+    font-weight: 600;
+    border: 1px solid rgba(97, 175, 239, 0.2);
+}
+
+#clock:hover {
+    background: linear-gradient(135deg, rgba(62, 68, 81, 0.95) 0%, rgba(53, 59, 69, 0.95) 100%);
+    border: 1px solid @blue;
+}
+
+/* ===== MODULE GROUP BASE ===== */
+#pulseaudio,
+#bluetooth,
+#network,
+#battery,
+#temperature,
+#memory {
+    background: rgba(53, 59, 69, 0.8);
+    padding: 4px 14px;
+    margin: 4px 3px;
+    border-radius: 10px;
+    color: @base05;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+#pulseaudio:hover,
+#bluetooth:hover,
+#network:hover,
+#battery:hover,
+#temperature:hover,
+#memory:hover {
+    background: rgba(62, 68, 81, 0.95);
+    border: 1px solid rgba(171, 178, 191, 0.3);
+}
+
+/* ===== PULSEAUDIO ===== */
+#pulseaudio {
+    color: @purple;
+}
+
+#pulseaudio.muted {
+    color: @base03;
+    background: rgba(53, 59, 69, 0.5);
+}
+
+/* ===== BLUETOOTH ===== */
+#bluetooth {
+    color: @blue;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+    color: @base03;
+    background: rgba(53, 59, 69, 0.5);
+}
+
+#bluetooth.connected {
+    color: @cyan;
+    background: linear-gradient(135deg, rgba(86, 182, 194, 0.15) 0%, rgba(53, 59, 69, 0.8) 100%);
+}
+
+/* ===== NETWORK ===== */
+#network {
+    color: @cyan;
+}
+
+#network.disconnected {
+    color: @base03;
+    background: rgba(53, 59, 69, 0.5);
+}
+
+#network.wifi {
+    color: @cyan;
+}
+
+#network.ethernet {
+    color: @blue;
+}
+
+/* ===== BATTERY ===== */
+#battery {
+    color: @blue;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @cyan;
+    background: linear-gradient(135deg, rgba(86, 182, 194, 0.15) 0%, rgba(53, 59, 69, 0.8) 100%);
+}
+
+#battery.full {
+    color: @cyan;
+}
+
+#battery.warning:not(.charging) {
+    color: @orange;
+    background: linear-gradient(135deg, rgba(209, 154, 102, 0.2) 0%, rgba(53, 59, 69, 0.8) 100%);
+}
+
+#battery.critical:not(.charging) {
+    color: @red;
+    background: linear-gradient(135deg, rgba(224, 108, 117, 0.25) 0%, rgba(53, 59, 69, 0.8) 100%);
+}
+
+/* ===== TEMPERATURE ===== */
+#temperature {
+    color: @orange;
+}
+
+#temperature.critical {
+    color: @red;
+    background: linear-gradient(135deg, rgba(224, 108, 117, 0.2) 0%, rgba(53, 59, 69, 0.8) 100%);
+}
+
+/* ===== MEMORY ===== */
+#memory {
+    color: @yellow;
+}
+
+/* ===== TRAY ===== */
+#tray {
+    background: rgba(53, 59, 69, 0.8);
+    padding: 4px 12px;
+    margin: 4px 8px 4px 3px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+#tray:hover {
+    background: rgba(62, 68, 81, 0.95);
+    border: 1px solid rgba(171, 178, 191, 0.3);
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background: rgba(224, 108, 117, 0.2);
+    border-radius: 8px;
+}
+
+#tray menu {
+    background: rgba(40, 44, 52, 0.95);
+    border: 1px solid @base02;
+    border-radius: 10px;
+    padding: 6px;
+}
+
+#tray menu menuitem {
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+#tray menu menuitem:hover {
+    background: @base02;
+    color: @blue;
+}

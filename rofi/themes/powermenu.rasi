@@ -1,0 +1,89 @@
+/**
+ * One Dark Power Menu Theme
+ * Aligned to Waybar
+ **/
+
+* {
+    font:                        "JetBrainsMono Nerd Font 12";
+    background:                  #282c34;
+    background-alt:              #3e4451;
+    foreground:                  #abb2bf;
+    selected:                    #61afef;
+    active:                      #98c379;
+    urgent:                      #e06c75;
+}
+
+window {
+    transparency:                "real";
+    location:                    northwest;
+    anchor:                      northwest;
+    x-offset:                    10px;
+    y-offset:                    40px;
+    fullscreen:                  false;
+    width:                       200px;
+    border:                      2px solid;
+    border-radius:               12px;
+    border-color:                @selected;
+    cursor:                      "default";
+    background-color:            @background;
+}
+
+mainbox {
+    enabled:                     true;
+    spacing:                     8px;
+    padding:                     15px;
+    background-color:            transparent;
+    children:                    [ "listview" ];
+}
+
+listview {
+    enabled:                     true;
+    columns:                     1;
+    lines:                       6;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    reverse:                     false;
+    fixed-height:                true;
+    fixed-columns:               true;
+    spacing:                     5px;
+    background-color:            transparent;
+    text-color:                  @foreground;
+    cursor:                      "default";
+}
+
+element {
+    enabled:                     true;
+    spacing:                     10px;
+    padding:                     10px 12px;
+    border:                      0px solid;
+    border-radius:               8px;
+    background-color:            @background-alt;
+    text-color:                  @foreground;
+    cursor:                      pointer;
+}
+
+element-text {
+    font:                        "JetBrainsMono Nerd Font 11";
+    background-color:            transparent;
+    text-color:                  inherit;
+    cursor:                      inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.0;
+}
+
+element selected.normal {
+    background-color:            @selected;
+    text-color:                  @background;
+}
+
+element normal.normal {
+    background-color:            @background-alt;
+    text-color:                  @foreground;
+}
+
+element alternate.normal {
+    background-color:            @background-alt;
+    text-color:                  @foreground;
+}

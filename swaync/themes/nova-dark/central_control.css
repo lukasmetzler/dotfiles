@@ -1,0 +1,143 @@
+/* Import der gemeinsamen Farben */
+/* Falls die Datei im Waybar Ordner liegt: */
+@import "../../waybar/colors/one-dark.css";
+
+/* Mapping der SwayNC Variablen auf One Dark */
+@define-color text          @base05; /* Hellgrau/Weiß */
+@define-color background    @base00; /* Dunkles Anthrazit */
+@define-color background-alt alpha(@base01, .6); /* Etwas helleres Grau mit Transparenz */
+@define-color background-sec @base02; /* Abgesetztes Grau für Widgets */
+@define-color selected      @blue; /* Das typische One Dark Blau */
+@define-color hover         alpha(@blue, .3);
+@define-color urgent        @red; /* One Dark Rot */
+
+* {
+    color: @text;
+    all: unset;
+    font-size: 14px;
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    transition: 200ms;
+}
+
+/* Avoid 'annoying' background */
+.blank-window {
+    background: transparent;
+}
+
+/* CONTROL CENTER ------------------------------------------------------------------------ */
+
+.control-center {
+    background: alpha(
+        @background,
+        0.85
+    ); /* Etwas weniger transparent für bessere Lesbarkeit */
+    border-radius: 20px;
+    border: 2px solid @selected;
+    box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.6);
+    margin: 18px;
+    padding: 12px;
+}
+
+/* Notifications */
+.control-center .notification-row .notification-background {
+    background-color: @background-alt;
+    border-radius: 14px;
+    margin: 6px 0px;
+    padding: 8px;
+    border: 1px solid alpha(@base02, 0.5);
+}
+
+/* Kritische Meldungen in Rot */
+.control-center
+    .notification-row
+    .notification-background
+    .notification.critical {
+    color: @urgent;
+    border: 1px solid @urgent;
+}
+
+.control-center
+    .notification-row
+    .notification-background
+    .notification
+    > *:last-child
+    > *
+    .notification-action {
+    background: alpha(@base02, 0.8);
+    color: @text;
+    border-radius: 10px;
+    margin: 6px;
+}
+
+.control-center
+    .notification-row
+    .notification-background
+    .notification
+    > *:last-child
+    > *
+    .notification-action:hover {
+    background: @selected;
+    color: @background;
+}
+
+/* WIDGETS --------------------------------------------------------------------------- */
+
+/* Notification clear button */
+.widget-title button {
+    background: @background-sec;
+    color: @text;
+    border-radius: 8px;
+    padding: 4px 16px;
+}
+
+.widget-title button:hover {
+    background-color: @selected;
+    color: @background;
+}
+
+/* Do not disturb */
+.widget-dnd > switch {
+    background: @background-sec;
+    border-radius: 10px;
+    padding: 2px;
+}
+
+.widget-dnd > switch:checked {
+    background: @selected;
+}
+
+.widget-dnd > switch slider {
+    background: @text;
+    border-radius: 8px;
+}
+
+/* Music player */
+.widget-mpris {
+    background: @background-alt;
+    border-radius: 16px;
+    padding: 10px;
+}
+
+.widget-mpris-player {
+    background-color: @background-sec;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.widget-mpris-title {
+    color: @blue;
+    font-weight: bold;
+}
+
+.widget-mpris-subtitle {
+    color: @base05;
+}
+
+/* Volume Widget */
+.widget-volume {
+    background: @background-sec;
+    color: @blue;
+    padding: 10px;
+    margin: 6px;
+    border-radius: 10px;
+}
